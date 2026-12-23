@@ -63,31 +63,6 @@ class _ToolCardState extends State<ToolCard> {
                   ),
                 ),
                 Positioned(
-                  left: 8,
-                  bottom: 8,
-                  child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: AppTheme.primary,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.near_me_rounded,
-                            size: 12, color: Colors.white),
-                        const SizedBox(width: 3),
-                        Text('${tool.distanceKm} km away',
-                            style: const TextStyle(
-                                fontSize: 11,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w700)),
-                      ],
-                    ),
-                  ),
-                ),
-                Positioned(
                   right: 8,
                   top: 8,
                   child: GestureDetector(
@@ -125,7 +100,7 @@ class _ToolCardState extends State<ToolCard> {
                         size: 13, color: AppTheme.textGrey),
                     const SizedBox(width: 2),
                     Expanded(
-                      child: Text(tool.location,
+                      child: Text('${tool.location} · ${tool.distanceKm} km',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(

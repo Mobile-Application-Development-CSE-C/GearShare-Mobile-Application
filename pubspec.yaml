@@ -10,7 +10,15 @@ dependencies:
   flutter:
     sdk: flutter
 
+  flutter_web_plugins:
+    sdk: flutter
+
   material_ui: any
+  http: ^1.6.0
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.0
+  intl: ^0.20.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -18,7 +26,3 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  # Add your own logo/images later, then uncomment:
-  # assets:
-  #   - assets/images/
-  #   - assets/images/tools/

@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'screens/landing_screen.dart';
+import 'services/notification_manager.dart';
 import 'theme/app_theme.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await NotificationManager.instance.init();
   runApp(const GearShareApp());
 }
 

@@ -17,7 +17,6 @@ class LandingScreen extends StatefulWidget {
 
 class _LandingScreenState extends State<LandingScreen> {
   int _navIndex = 0;
-  double _radius = 10; // km: show only tools within this distance
 
   void _goLogin() => Navigator.push(
       context, MaterialPageRoute(builder: (_) => const RoleSelectScreen()));
@@ -80,102 +79,29 @@ class _LandingScreenState extends State<LandingScreen> {
                   ),
                 ),
               ),
-              _title('Tools Near You', action: 'Within ${_radius.toInt()} km'),
-              _radiusChips(),
-              const SizedBox(height: 14),
-              _nearbyGrid(),
+              _stats(),
+              _title('Featured Tools', action: 'View all'),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                itemCount: sampleTools.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 14,
+                  mainAxisSpacing: 14,
+                  mainAxisExtent: 250,
+                ),
+                itemBuilder: (_, i) => ToolCard(tool: sampleTools[i]),
+              ),
               _title('How it works'),
               _steps(),
-              _stats(),
               _shareBanner(),
               const SizedBox(height: 28),
             ],
           ),
         ),
       ),
-    );
-  }
-
-  // Distance filter: 1 / 3 / 5 / 10 km.
-  Widget _radiusChips() {
-    return SizedBox(
-      height: 38,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        children: [1.0, 3.0, 5.0, 10.0].map((km) {
-          final selected = _radius == km;
-          return Padding(
-            padding: const EdgeInsets.only(right: 10),
-            child: GestureDetector(
-              onTap: () => setState(() => _radius = km),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: selected ? AppTheme.primary : Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                      color: selected
-                          ? AppTheme.primary
-                          : const Color(0xFFE5E7EB)),
-                ),
-                child: Row(
-                  children: [
-                    Icon(Icons.near_me_rounded,
-                        size: 14,
-                        color: selected ? Colors.white : AppTheme.textGrey),
-                    const SizedBox(width: 5),
-                    Text('${km.toInt()} km',
-                        style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            color:
-                                selected ? Colors.white : AppTheme.textDark)),
-                  ],
-                ),
-              ),
-            ),
-          );
-        }).toList(),
-      ),
-    );
-  }
-
-  // Only tools inside the chosen radius, nearest first.
-  Widget _nearbyGrid() {
-    final nearby = sampleTools.where((t) => t.distanceKm <= _radius).toList()
-      ..sort((a, b) => a.distanceKm.compareTo(b.distanceKm));
-
-    if (nearby.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
-        child: Center(
-          child: Column(
-            children: [
-              const Icon(Icons.location_off_outlined,
-                  size: 40, color: AppTheme.textGrey),
-              const SizedBox(height: 8),
-              Text('No tools within ${_radius.toInt()} km.\nTry a bigger distance.',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppTheme.textGrey)),
-            ],
-          ),
-        ),
-      );
-    }
-
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      itemCount: nearby.length,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 14,
-        mainAxisSpacing: 14,
-        mainAxisExtent: 250,
-      ),
-      itemBuilder: (_, i) => ToolCard(tool: nearby[i]),
     );
   }
 
@@ -383,7 +309,7 @@ class _LandingScreenState extends State<LandingScreen> {
       ),
       child: Row(
         children: [
-          item('500+', 'Nearby tools'),
+          item('500+', 'Tools listed'),
           Container(width: 1, height: 30, color: const Color(0xFFE5E7EB)),
           item('4.8 ★', 'Average rating'),
           Container(width: 1, height: 30, color: const Color(0xFFE5E7EB)),

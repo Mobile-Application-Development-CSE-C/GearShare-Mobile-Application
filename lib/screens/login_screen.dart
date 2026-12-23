@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/user_role.dart';
+import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_header.dart';
 import '../widgets/role_toggle.dart';
+import 'dashboard_screen.dart';
 import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -20,6 +22,7 @@ class _LoginScreenState extends State<LoginScreen> {
   late UserRole _role;
   bool _obscure = true;
   bool _remember = false;
+  bool _loading = false;
 
   @override
   void initState() {
@@ -46,12 +49,27 @@ class _LoginScreenState extends State<LoginScreen> {
     return null;
   }
 
-  void _login() {
-    if (_formKey.currentState!.validate()) {
-      // No backend yet (later experiment). Just confirm the role + form.
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Logged in as ${_role.label} (UI only)')),
+  Future<void> _login() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _loading = true);
+    try {
+      await AuthService.login(
+        email: _emailCtrl.text,
+        password: _passCtrl.text,
       );
+      if (!mounted) return;
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (_) => const DashboardScreen()),
+        (route) => false,
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.toString())),
+      );
+    } finally {
+      if (mounted) setState(() => _loading = false);
     }
   }
 
@@ -136,9 +154,16 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 12),
                     ElevatedButton(
-                      onPressed: _login,
+                      onPressed: _loading ? null : _login,
                       style: ElevatedButton.styleFrom(backgroundColor: color),
-                      child: Text('Login as ${_role.label}'),
+                      child: _loading
+                          ? const SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: CircularProgressIndicator(
+                                  strokeWidth: 2.5, color: Colors.white),
+                            )
+                          : Text('Login as ${_role.label}'),
                     ),
                     const SizedBox(height: 20),
                     Row(

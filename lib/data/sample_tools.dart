@@ -9,7 +9,11 @@ final String heroImage = px(4888382, w: 1000);
 
 final List<ToolModel> sampleTools = [
   ToolModel(
+    id: 'sample_1',
     name: 'Cordless Power Drill',
+    category: 'Power Tools',
+    description:
+        '20V brushless cordless power drill with two lithium-ion batteries, fast charger, and 18-piece drill bit set. Ideal for wood, metal, and masonry.',
     location: 'Pollachi',
     distanceKm: 1.2,
     pricePerDay: 150,
@@ -17,9 +21,15 @@ final List<ToolModel> sampleTools = [
     reviews: 126,
     imageUrl: px(7285919),
     icon: Icons.bolt,
+    isAvailable: true,
+    ownerName: 'Karthik Rajan',
   ),
   ToolModel(
+    id: 'sample_2',
     name: 'Claw Hammer',
+    category: 'Hand Tools',
+    description:
+        'Forged steel 16 oz claw hammer with ergonomic anti-vibration fiberglass grip for carpentry and home framing projects.',
     location: 'Coimbatore',
     distanceKm: 3.5,
     pricePerDay: 80,
@@ -27,9 +37,15 @@ final List<ToolModel> sampleTools = [
     reviews: 74,
     imageUrl: px(8447846),
     icon: Icons.hardware,
+    isAvailable: true,
+    ownerName: 'Meena Sundaram',
   ),
   ToolModel(
+    id: 'sample_3',
     name: 'Lawn Mower',
+    category: 'Garden',
+    description:
+        'Heavy-duty 1400W electric rotary lawn mower with 5-level cutting height adjustment and 35L grass collection bag.',
     location: 'Pollachi',
     distanceKm: 2.1,
     pricePerDay: 300,
@@ -37,9 +53,15 @@ final List<ToolModel> sampleTools = [
     reviews: 58,
     imageUrl: px(4162009),
     icon: Icons.grass,
+    isAvailable: true,
+    ownerName: 'Senthil Kumar',
   ),
   ToolModel(
+    id: 'sample_4',
     name: 'Paint Roller Set',
+    category: 'Painting',
+    description:
+        'Complete 9-inch interior & exterior paint roller kit with extension pole, angled brush, paint tray, and microfiber sleeves.',
     location: 'Udumalpet',
     distanceKm: 6.0,
     pricePerDay: 90,
@@ -47,9 +69,15 @@ final List<ToolModel> sampleTools = [
     reviews: 41,
     imageUrl: px(5482138),
     icon: Icons.format_paint,
+    isAvailable: true,
+    ownerName: 'Arun Prasad',
   ),
   ToolModel(
+    id: 'sample_5',
     name: 'Hand Tool Set',
+    category: 'Repair',
+    description:
+        '65-piece mechanic and household repair kit including ratchet wrenches, precision screwdrivers, pliers, and measuring tape in a carry case.',
     location: 'Pollachi',
     distanceKm: 0.8,
     pricePerDay: 100,
@@ -57,9 +85,15 @@ final List<ToolModel> sampleTools = [
     reviews: 203,
     imageUrl: px(5194769),
     icon: Icons.build,
+    isAvailable: true,
+    ownerName: 'Divya Bharathi',
   ),
   ToolModel(
+    id: 'sample_6',
     name: 'Carpentry Kit',
+    category: 'Carpentry',
+    description:
+        'Professional woodworking bundle with hand saw, wood chisels, try square, block plane, and bar clamps for furniture & framing work.',
     location: 'Coimbatore',
     distanceKm: 4.2,
     pricePerDay: 120,
@@ -67,6 +101,8 @@ final List<ToolModel> sampleTools = [
     reviews: 67,
     imageUrl: px(6790040),
     icon: Icons.carpenter,
+    isAvailable: true,
+    ownerName: 'Vigneshwaran M',
   ),
 ];
 
