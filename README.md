@@ -2,20 +2,26 @@
 
 ## Project Introduction
 
-**GearShare** is a peer-to-peer tool rental and sharing mobile application built with **Flutter** and the **MERN Stack (MongoDB Atlas, Express.js, Node.js)**. It connects tool owners and borrowers within a local community, allowing users to browse available tools, book rentals, track returns, analyze tool catalogs in the background, locate nearby tools using GPS, and receive real-time alerts and reminders.
+**GearShare** is a peer-to-peer tool rental and sharing mobile application built with **Flutter** and the **MERN Stack (MongoDB Atlas, Express.js, Node.js)**. It connects tool owners and borrowers within a local community, allowing users to browse available tools, book rentals, track returns, locate nearby tools, and receive notifications and reminders.
 
 ## Project Overview
 
-This repository organizes the existing **GearShare** application into **7 independent Mobile Application Development (MAD) lab experiments**. Every experiment contains its own runnable `frontend/` Flutter project, `backend/` Node.js + Express + MongoDB REST API, and `images/` folder for output screenshots.
+This repository organizes the GearShare application into **7 independent Mobile Application Development (MAD) lab experiments** and one complete integrated application.
 
-Key features preserved across the GearShare platform:
-- Role-based Landing Page, Role Selection, Registration, and Login flow
-- Responsive green-and-white Dashboard with search bar, categories, quick stats, tool grid, rentals, and recent activities
-- MongoDB Atlas database CRUD integration for users, tools, bookings, and notifications
-- Local notifications and scheduled booking, rental, and return reminders
-- Background multi-threading with Dart Isolates and `compute()`
-- Native GPS location tracking, reverse geocoding, radius filtering, and nearby tool discovery
-- Firebase Cloud Messaging (FCM) and local message-based alert handling with tap navigation and notification history
+- **EXP 1 to EXP 7:** Each experiment has its own independent frontend, backend, and output screenshots.
+- **gearshare_app:** Contains the complete integrated GearShare mobile application with Flutter frontend and Node.js backend.
+- **Root application:** The integrated application can be started using a single command: `npm start`.
+
+### Key Features
+
+- Role-based Landing Page, Role Selection, Registration, and Login flow.
+- Responsive green-and-white Dashboard.
+- MongoDB Atlas database CRUD integration.
+- Tool browsing, searching, booking, and rental management.
+- Local notifications and scheduled reminders.
+- Background multi-threading with Dart Isolates and `compute()`.
+- Native GPS location tracking and nearby tool discovery.
+- Firebase Cloud Messaging and message-based alert handling.
 
 ## Official MAD Experiment Titles
 
@@ -30,175 +36,252 @@ Key features preserved across the GearShare platform:
 ## Folder Structure
 
 ```text
-GEARSHARE_MAD/
-├── README.md
+MAD_gearshare/
+│
 ├── EXP 1/
 │   ├── frontend/
-│   │   ├── assets/
-│   │   ├── lib/
-│   │   ├── test/
-│   │   ├── web/
-│   │   ├── analysis_options.yaml
-│   │   ├── pubspec.lock
-│   │   └── pubspec.yaml
 │   ├── backend/
-│   │   ├── config/
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── .env.example
-│   │   ├── package-lock.json
-│   │   ├── package.json
-│   │   └── server.js
 │   └── images/
+│
 ├── EXP 2/
 │   ├── frontend/
 │   ├── backend/
 │   └── images/
+│
 ├── EXP 3/
 │   ├── frontend/
 │   ├── backend/
 │   └── images/
+│
 ├── EXP 4/
 │   ├── frontend/
 │   ├── backend/
 │   └── images/
+│
 ├── EXP 5/
 │   ├── frontend/
 │   ├── backend/
 │   └── images/
+│
 ├── EXP 6/
 │   ├── frontend/
 │   ├── backend/
 │   └── images/
-└── EXP 7/
-    ├── frontend/
-    ├── backend/
-    └── images/
+│
+├── EXP 7/
+│   ├── frontend/
+│   ├── backend/
+│   └── images/
+│
+├── gearshare_app/
+│   ├── frontend/
+│   └── backend/
+│
+├── package.json
+├── start.js
+├── .gitignore
+└── README.md
 ```
 
 ## Technologies Used
 
 ### Frontend
-- **Flutter** & **Dart** (SDK `>=3.0.0 <4.0.0`)
-- `material_ui` (existing GearShare theme & Material 3 widgets)
-- `http` (REST API communication)
-- `intl` (date & currency formatting)
-- `flutter_local_notifications` & `timezone` (local alerts and scheduled reminders)
-- `geolocator` & `geocoding` (GPS location, distance calculation, reverse geocoding)
-- `firebase_core` & `firebase_messaging` (FCM push notifications and background message handling)
+- Flutter & Dart
+- Material UI
+- HTTP
+- Intl
+- Flutter Local Notifications
+- Geolocator & Geocoding
+- Firebase Core & Firebase Messaging
 
 ### Backend
-- **Node.js** & **Express.js**
-- **MongoDB Atlas** with **Mongoose**
-- `cors`, `dotenv`, `bcryptjs`, `nodemon`
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- CORS
+- dotenv
+- bcryptjs
+- nodemon
 
 ## Installation Requirements
 
-Before running any experiment, ensure the following tools are installed:
-- **Flutter SDK** (`>=3.0.0`) with Dart
-- **Node.js** (LTS recommended) and **npm**
-- **MongoDB Atlas** account / connection URI (or local MongoDB)
-- **Chrome** (for web testing) or **Android Studio / Physical Android Device** (for GPS & FCM testing)
-- **Firebase Project** (optional, required only for live remote FCM push notifications in EXP 7)
+Before running the application, ensure the following tools are installed:
 
-## How to Run Backend
+- Flutter SDK (`>=3.0.0`) with Dart.
+- Node.js and npm.
+- MongoDB Atlas account and connection URI.
+- Chrome for web testing.
+- Android Studio or Android device for native GPS and notification testing.
+- Firebase Project (required for live remote FCM notifications).
 
-For any experiment (`EXP 1` to `EXP 7`):
+## Running the Complete Integrated Application
 
-```bash
-cd "GEARSHARE_MAD/EXP X/backend"
-npm install
+The complete GearShare application is available inside `gearshare_app/`.
+
+### Step 1: Configure Backend Environment
+
+Create a `.env` file inside:
+
+```text
+gearshare_app/backend/.env
 ```
 
-Create a `.env` file using `.env.example`:
+Add your MongoDB connection details:
 
 ```env
 PORT=5000
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>/gearshare?retryWrites=true&w=majority
+MONGODB_URI=your_mongodb_connection_string
 ```
 
-Start the server:
+### Step 2: Install Dependencies
+
+Open the terminal in the project root directory:
+
+```bash
+npm install
+```
+
+Install backend dependencies:
+
+```bash
+cd gearshare_app/backend
+npm install
+cd ../..
+```
+
+Install Flutter dependencies:
+
+```bash
+cd gearshare_app/frontend
+flutter pub get
+cd ../..
+```
+
+### Step 3: Start the Complete Application
+
+From the root project directory, execute:
 
 ```bash
 npm start
 ```
 
-For auto-reload during development:
+This starts the integrated GearShare application using the root startup script.
+
+**Note:** Run `npm start` from the main `MAD_gearshare` directory, not from the frontend or backend folders.
+
+## Running Individual Experiments
+
+Each experiment from EXP 1 to EXP 7 can also be executed independently.
+
+### How to Run Backend
+
+Example for EXP 1:
 
 ```bash
-npm run dev
+cd "EXP 1/backend"
+npm install
 ```
 
-The API runs at `http://localhost:5000/api` (on Android emulators, `ApiConfig` automatically maps localhost to `http://10.0.2.2:5000/api`).
+Create a `.env` file using `.env.example` and configure the MongoDB connection.
 
-## How to Run Frontend
-
-For any experiment (`EXP 1` to `EXP 7`):
+Start the backend:
 
 ```bash
-cd "GEARSHARE_MAD/EXP X/frontend"
+npm start
+```
+
+### How to Run Frontend
+
+Open another terminal:
+
+```bash
+cd "EXP 1/frontend"
 flutter pub get
 flutter run
 ```
 
-To run on Chrome (web):
+To run on Chrome:
 
 ```bash
 flutter run -d chrome
 ```
 
-To add Android platform files (for native GPS / notifications / FCM testing on Android):
-
-```bash
-flutter create --platforms=android .
-```
-
-Then add the required permissions to `android/app/src/main/AndroidManifest.xml`:
-
-```xml
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-<uses-permission android:name="android.permission.VIBRATE" />
-```
+Replace `EXP 1` with the required experiment folder (`EXP 2` to `EXP 7`).
 
 ## Execution Instructions for Each Experiment
 
-### EXP 1 – Implement an application with basic Login and Landing Page creation.
+### EXP 1 – Login and Landing Page
+
 - **Folder:** `EXP 1/`
-- **Entry Screen:** `LandingScreen`
-- **Steps:** Start `EXP 1/backend` (for authentication APIs) and run `EXP 1/frontend`. Explore the Landing Page, Role Selection, Registration, and Login pages, then navigate into the GearShare Dashboard.
+- Landing Page creation.
+- Role Selection.
+- User Registration.
+- User Login.
+- Navigation to GearShare Dashboard.
 
-### EXP 2 – Develop an application that uses Layout Managers and event listeners.
+### EXP 2 – Layout Managers and Event Listeners
+
 - **Folder:** `EXP 2/`
-- **Entry Screen:** `DashboardScreen`
-- **Steps:** Run `EXP 2/frontend`. Interact with `Row`, `Column`, `Container`, `Card`, `GridView`, and `ListView` layouts, the search bar, category cards, quick stat cards, and navigation buttons. Use route `/landing` if needed to inspect the landing screen.
+- Row, Column, Container, and Card layouts.
+- GridView and ListView.
+- Search bar and category selection.
+- Interactive buttons and navigation.
 
-### EXP 3 – Develop an application that makes use of databases.
+### EXP 3 – Database Integration
+
 - **Folder:** `EXP 3/`
-- **Entry Screen:** `DashboardScreen`
-- **Steps:** Configure `EXP 3/backend/.env` with your MongoDB Atlas URI and run `npm start`. Run `EXP 3/frontend` and test full CRUD operations across Users, Tools, Bookings, and Rentals backed by MongoDB collections.
+- MongoDB Atlas integration.
+- User, Tool, and Booking management.
+- CRUD operations.
+- Database-backed application data.
 
-### EXP 4 – Develop an application that makes use of Notification Manager.
+### EXP 4 – Notification Manager
+
 - **Folder:** `EXP 4/`
-- **Entry Screen:** `NotificationScreen`
-- **Steps:** Start `EXP 4/backend` (optional for MongoDB persistence) and run `EXP 4/frontend`. Trigger local availability alerts, view booking/rental/return reminders, mark notifications as read, and mark all as read.
+- Local notifications.
+- Booking and rental reminders.
+- Return reminders.
+- Notification history and read status.
 
-### EXP 5 – Implement an application that uses multi-threading.
+### EXP 5 – Multi-threading
+
 - **Folder:** `EXP 5/`
-- **Entry Screen:** `DashboardScreen` (Background Processing section)
-- **Steps:** Run `EXP 5/frontend`. In the **Background Processing** card, tap **Process 5,000 Tools** and **Analyze Image Data** to execute heavy processing via Dart Isolates / `compute()` without blocking the UI thread. Observe loading indicators, processed metrics, category breakdown bars, and elapsed time in milliseconds.
+- Dart Isolates and `compute()`.
+- Background tool data processing.
+- Image data analysis.
+- UI responsiveness during background operations.
 
-### EXP 6 – Develop a native application that uses GPS location information.
+### EXP 6 – GPS Location Information
+
 - **Folder:** `EXP 6/`
-- **Entry Screen:** `NearbyToolsScreen`
-- **Steps:** Run `EXP 6/frontend` on a GPS-enabled device, emulator, or browser. Grant location permission when prompted to fetch latitude, longitude, accuracy, and reverse-geocoded address. Filter nearby tools by radius (`2 km`, `5 km`, `10 km`, `50 km`, `All Distances`). If GPS is unavailable or denied, handle the action banner or select **Use Demo Location** to preview distance-sorted tools.
+- GPS location tracking.
+- Location permissions.
+- Latitude and longitude.
+- Reverse geocoding.
+- Nearby tool discovery and distance filtering.
 
-### EXP 7 – Implement an application that creates an alert upon receiving a message.
+### EXP 7 – Message-Based Alerts
+
 - **Folder:** `EXP 7/`
-- **Entry Screen:** `NotificationHistoryScreen`
-- **Steps:** Start `EXP 7/backend` (optional for MongoDB history persistence) and run `EXP 7/frontend`. For live remote push messages on Android, place your Firebase `google-services.json` inside `android/app/` and apply the Google Services plugin. Use the alert simulator buttons (**Booking Alert**, **Rental Reminder**, **Return Reminder**, **Availability**, **New Message**) to test alerts, view history filters, swipe to delete, and tap any notification to navigate to the relevant screen or message detail dialog.
+- Message-based alerts.
+- Booking notifications.
+- Rental and return reminders.
+- Availability alerts.
+- Notification history and navigation.
+
+## Important Notes
+
+- EXP 1 to EXP 7 are maintained as independent experiment projects.
+- `gearshare_app/` contains the integrated GearShare application.
+- The root `npm start` command is used to run the integrated application.
+- Each backend requires its own `.env` configuration when running independently.
+- Never upload `.env` files or database passwords to GitHub.
+- `.env.example` files are provided as configuration references.
+- GPS and remote Firebase notifications may require additional Android configuration.
+
+## Project
+
+**Project Name:** GearShare – Tool Rental and Sharing Application
+
+**Subject:** Mobile Application Development (MAD)
