@@ -1,0 +1,15 @@
+{
+  "name": "gearshare-mad",
+  "version": "1.0.0",
+  "description": "GearShare - Complete Integrated Flutter + MERN Application with Separate MAD Lab Experiments (EXP 1 - EXP 7)",
+  "private": true,
+  "scripts": {
+    "start": "node start.js",
+    "backend": "node gearshare_app/backend/server.js",
+    "frontend": "flutter run -d chrome",
+    "check": "node start.js --check"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
